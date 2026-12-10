@@ -62,17 +62,20 @@ public class Polynomial {
 		coefficients[n] = c;
 	}
 
-	
-
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new
 	 * polynomial.
 	 *
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
+
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int max = Math.max(this.coefficients.length, polynomial.coefficients.length);
+		double[] sum = new double[max];
+		for (int i = 0; i < max; i++) {
+			sum[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(sum);
 	}
 
 	/*
@@ -82,8 +85,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] product = new double[coefficients.length];
+		for (int i = 0; i < coefficients.length; i++) {
+			product[i] = coefficients[i] * a;
+		}
+		return new Polynomial(product);
 	}
 
 	/*
