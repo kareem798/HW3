@@ -96,8 +96,15 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double sum = coefficients[0];
+		double mult = x;
+		for (int i = 1; i < coefficients.length; i++) {
+			sum += coefficients[i] * mult;
+			mult = mult * x;
+
+		}
+
+		return sum;
 	}
 
 	/*
